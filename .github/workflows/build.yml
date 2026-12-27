@@ -14,10 +14,10 @@ jobs:
       - uses: geode-sdk/build-geode-mod@main
         id: build
         with:
-          path: percent-tweaks
+          path: percent-color
           target: Android64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: percent-tweaks
+          name: percent-color
           path: ${{ steps.build.outputs.build-output }}
