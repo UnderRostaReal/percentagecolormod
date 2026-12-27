@@ -1,1 +1,23 @@
+name: Build mod
+on:
+  workflow_dispatch:
+  push:
 
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - run: unzip -o '*.zip'
+
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          path: percent-colors
+          target: Android64
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: percent-colors
+          path: ${{ steps.build.outputs.build-output }}
