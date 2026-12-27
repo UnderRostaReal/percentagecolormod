@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - run: unzip -o '*.zip' -d unzipped
+      - run: unzip -DD -o '*.zip' -d unzipped
 
       - id: find
         run: echo "dir=$(dirname "$(find unzipped -name mod.json | head -n 1)")" >> "$GITHUB_OUTPUT"
