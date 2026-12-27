@@ -9,15 +9,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - run: unzip -o '*.zip'
+      - run: unzip -o '*.zip' -d unzipped
+
+      - id: find
+        run: echo "dir=$(dirname "$(find unzipped -name mod.json | head -n 1)")" >> "$GITHUB_OUTPUT"
 
       - uses: geode-sdk/build-geode-mod@main
         id: build
         with:
-          path: percent-color
+          path: ${{ steps.find.outputs.dir }}
           target: Android64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: percent-color
+          name: percentage-tweaks
           path: ${{ steps.build.outputs.build-output }}
